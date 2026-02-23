@@ -1,0 +1,25 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "luma (with keys)",
+            "request": "launch",
+            "type": "dart",
+            "args": [
+                "--dart-define-from-file=dev_keys.json"
+            ]
+        },
+        {
+            "name": "luma (profile mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "luma (release mode)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        }
+    ]
+}

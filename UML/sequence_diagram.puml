@@ -1,0 +1,73 @@
+@startuml Sequence_Diagram
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam sequenceParticipantBackgroundColor #6C63FF
+skinparam sequenceParticipantBorderColor #A78BFA
+skinparam sequenceBorderColor #4FD1C5
+skinparam note {
+    BackgroundColor #A78BFA
+    BorderColor #6C63FF
+} 
+
+actor User as user
+participant "RecordPage" as page
+participant "SpeechToText" as speech
+participant "CloudflareAI" as ai
+participant "Firebase" as firebase
+participant "Cloudinary" as cloudinary
+participant "Notification" as notif
+
+note over user, notif
+  🎤 DREAM RECORDING & AI GENERATION WORKFLOW 🎤
+end note
+
+user -> page: Click "Record Dream"
+page -> page: Initialize UI
+
+user -> speech: Start Speaking
+speech -> page: Display live transcription
+
+user -> speech: Stop Speaking
+speech -> page: Return complete text
+
+note over page
+  TEXT OBTAINED ✓
+  Now process with AI...
+end note
+
+page -> ai: generateTitle(text)
+ai -> page: Return title
+page -> page: Show title suggestion
+
+page -> ai: generateInterpretation(text)
+ai -> page: Return dream meaning
+
+page -> ai: generateImage(text)
+ai -> page: Return image URL
+
+page -> cloudinary: uploadImage(URL)
+cloudinary -> page: Return image link
+
+note over page
+  AI PROCESSING DONE ✓
+end note
+
+user -> page: Select mood (dropdown)
+user -> page: Toggle "Share to Community"
+user -> page: Click "Save Dream"
+
+page -> firebase: Save Dream Data
+firebase -> firebase: Store in Firestore
+firebase -> page: Success ✓
+
+page -> notif: Show notification
+notif -> user: "Dream Saved! 🎉"
+
+page -> page: Display saved dream
+user -> user: View dream with AI image
+
+note over user, notif
+  ✅ WORKFLOW COMPLETE ✅
+end note
+
+@enduml

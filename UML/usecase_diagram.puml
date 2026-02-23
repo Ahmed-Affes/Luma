@@ -1,0 +1,104 @@
+@startuml UseCase_Diagram
+!theme plain
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam sequenceParticipantBackgroundColor #6C63FF
+skinparam sequenceParticipantBorderColor #A78BFA
+skinparam sequenceBorderColor #4FD1C5
+skinparam note {
+    BackgroundColor #A78BFA
+    BorderColor #6C63FF
+}
+actor User
+
+usecase "Authenticate" as AUTH
+
+rectangle "Dream Recording & Input" {
+  usecase "Record Dream\n(Voice)" as UC1
+  usecase "Write Dream\n(Text)" as UC2
+  usecase "Select Mood" as UC3
+}
+
+rectangle "AI Processing & Generation" {
+  usecase "Generate Title" as UC4
+  usecase "Generate Interpretation" as UC5
+  usecase "Generate AI Image" as UC6
+}
+
+rectangle "Dream Management" {
+  usecase "View Dream Gallery" as UC7
+  usecase "View Dream Details" as UC8
+  usecase "Edit Dream" as UC9
+  usecase "Delete Dream" as UC10
+}
+
+rectangle "Analytics & Insights" {
+  usecase "View Statistics" as UC11
+  usecase "View Mood Chart" as UC12
+  usecase "View Dream Streak" as UC13
+}
+
+rectangle "Social Features" {
+  usecase "Share Dream" as UC14
+  usecase "View Community Feed" as UC15
+  usecase "Like Dream" as UC16
+}
+
+rectangle "Settings & Export" {
+  usecase "Manage Settings" as UC17
+  usecase "Export as PDF" as UC18
+  usecase "Enable Notifications" as UC19
+  usecase "Set Morning Reminder" as UC20
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> AUTH
+User --> UC7
+User --> UC8
+User --> UC11
+User --> UC12
+User --> UC13
+User --> UC14
+User --> UC15
+User --> UC17
+User --> UC18
+User --> UC19
+User --> UC20
+
+UC1 --> UC4
+UC1 --> UC5
+UC1 --> UC6
+UC1 --> AUTH
+UC2 --> UC4
+UC2 --> UC5
+UC2 --> UC6
+UC2 --> AUTH
+UC3 --> AUTH
+
+UC4 --> AUTH
+UC5 --> AUTH
+UC6 --> AUTH
+
+UC7 --> AUTH
+UC8 --> AUTH
+UC8 --> UC9
+UC8 --> UC10
+UC9 --> AUTH
+UC10 --> AUTH
+
+UC11 --> AUTH
+UC12 --> AUTH
+UC13 --> AUTH
+
+UC14 --> AUTH
+UC15 --> AUTH
+UC16 --> AUTH
+
+UC17 --> AUTH
+UC18 --> AUTH
+UC19 --> AUTH
+UC20 --> AUTH
+
+@enduml

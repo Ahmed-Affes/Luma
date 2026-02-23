@@ -1,0 +1,155 @@
+@startuml Class_Diagram
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam sequenceParticipantBackgroundColor #6C63FF
+skinparam sequenceParticipantBorderColor #A78BFA
+skinparam sequenceBorderColor #4FD1C5
+skinparam note {
+    BackgroundColor #A78BFA
+    BorderColor #6C63FF
+}
+' ===== DATA MODELS =====
+package "📊 Data Models" {
+  class Dream {
+    - dreamId: String
+    - userId: String
+    - timestamp: DateTime
+    - title: String
+    - originalDream: String
+    - generatedText: String
+    - imageUrl: String
+    - mood: String
+    - isShare: boolean
+  }
+
+  class User {
+    - uid: String
+    - email: String
+    - displayName: String
+  }
+
+  class UserSettings {
+    - notificationEnabled: boolean
+    - morningReminderEnabled: boolean
+  }
+}
+
+' ===== SERVICES =====
+package "⚙️ Services" {
+  class FirebaseService {
+    + saveDream(dream): void
+    + getDreams(uid): Stream
+    + getUserSettings(uid): UserSettings
+    + authenticateUser(email, password): User
+  }
+
+  class CloudflareAIService {
+    + generateTitle(text): String
+    + generateInterpretation(text): String
+    + generateImage(text): String
+  }
+
+  class InsightsService {
+    + getTotalDreams(uid): int
+    + getCurrentStreak(uid): int
+    + getTopMood(uid): String
+    + getMoodChart(uid): Map
+  }
+
+  class ExportService {
+    + exportDreamsAsPdf(dreams): File
+  }
+
+  class NotificationService {
+    + showNotification(title): void
+    + setMorningReminder(): void
+  }
+}
+
+' ===== PAGES =====
+package "📄 Pages (Screens)" {
+  class LoginPage {
+    + build(): Widget
+    - handleLogin(): void
+    - handleGoogleSignIn(): void
+  }
+
+  class HomePage {
+    + build(): Widget
+    - navigationButtons: List
+  }
+
+  class RecordPage {
+    + build(): Widget
+    - startRecording(): void
+    - processDream(): void
+  }
+
+  class DreamWritePage {
+    + build(): Widget
+    - submitDream(): void
+  }
+
+  class DreamGalleryPage {
+    + build(): Widget
+    - displayAllDreams(): void
+  }
+
+  class InsightsPage {
+    + build(): Widget
+    - displayMetrics(): void
+  }
+
+  class CommunityPage {
+    + build(): Widget
+    - displaySharedDreams(): void
+  }
+
+  class SettingsPage {
+    + build(): Widget
+    - toggleNotifications(): void
+    - exportAsPdf(): void
+  }
+}
+
+' ===== COMPONENTS =====
+package "🧩 Components" {
+  class AppDrawer {
+    + build(): Widget
+    - navigationMenu: List
+  }
+}
+
+' ===== RELATIONSHIPS =====
+FirebaseService "1" --> "*" Dream
+FirebaseService "1" --> "*" User
+FirebaseService "1" --> "*" UserSettings
+
+RecordPage "1" --> "1" CloudflareAIService
+RecordPage "1" --> "1" FirebaseService
+RecordPage "1" --> "1" NotificationService
+
+DreamWritePage "1" --> "1" CloudflareAIService
+DreamWritePage "1" --> "1" FirebaseService
+
+DreamGalleryPage "1" --> "*" FirebaseService
+
+InsightsPage "1" --> "1" InsightsService
+InsightsPage "1" --> "1" FirebaseService
+
+CommunityPage "1" --> "*" FirebaseService
+
+SettingsPage "1" --> "1" ExportService
+SettingsPage "1" --> "1" NotificationService
+SettingsPage "1" --> "1" FirebaseService
+
+LoginPage "1" --> "1" FirebaseService
+
+HomePage "1" --> "1" AppDrawer
+
+User "1" --> "*" Dream
+User "1" --> "1" UserSettings
+
+Dream "*" --> "1" User
+
+@enduml
